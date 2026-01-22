@@ -6,7 +6,11 @@ import { redirect } from "next/navigation";
 
 export async function getLatLong(address: string) {
   const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`;
-  const res = await fetch(url);
+  const res = await fetch(url,{
+    headers: {
+        "User-Agent": "Reach"
+    }
+  });
   const data = await res.json();
 
   if (data.length > 0) {

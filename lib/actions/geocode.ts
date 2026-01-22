@@ -8,7 +8,20 @@ interface GeoCodeResult {
 export async function getCountryFromCoordinates(latitude: number,longitude:number) : Promise<GeoCodeResult> {
     const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`;
 
-    const res = await fetch(url);
+    const res = await fetch(url, {
+        headers: {
+            "User-Agent": "Reach"
+        }
+    });
+
+    if (!res.ok) {
+        const text = await res.json();
+        console.error("Nominatim error:", text);
+        return {
+            country: "Unknown",
+            formattedAddress: "Unknown"
+    };
+  }
     const data = await res.json();
 
     if(data && data.address) {
